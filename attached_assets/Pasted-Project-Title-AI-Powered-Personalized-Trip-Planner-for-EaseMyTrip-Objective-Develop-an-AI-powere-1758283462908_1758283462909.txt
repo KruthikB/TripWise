@@ -1,0 +1,51 @@
+Project Title: AI-Powered Personalized Trip Planner for EaseMyTrip
+Objective:
+Develop an AI-powered personalized trip planner that dynamically creates end-to-end itineraries tailored to individual budgets, interests, and real-time conditions. The solution should simplify trip planning for travelers by offering adaptive recommendations and a seamless booking experience.
+________________________________________
+Project Requirements & Features:
+•	User Interface: Build a clean, intuitive, and mobile-first web interface using HTML, CSS, and vanilla JavaScript (or a lightweight framework like React).
+o	Include a user input form for destination, trip duration, budget, and travel themes (e.g., "cultural heritage," "adventure," "nightlife").
+o	Create a dynamic display area to show the generated itinerary in a card or list format.
+o	Add a "View on Map" button for each point of interest, linking to the Google Maps API.
+o	Include a button for "Real-time Adjustments" that allows the user to modify the itinerary based on new conditions (e.g., "find indoor activities due to rain").
+o	Implement a "Book Now" button to simulate a one-click booking process.
+•	Backend & APIs:
+o	Backend: Use a Node.js/Express server or a similar backend framework.
+o	Google Gemini API: Integrate the Gemini API to process natural language input from the user. The primary function of Gemini will be to generate a structured JSON object containing a raw itinerary based on the user's preferences.
+o	Google Maps API: Use the Google Maps API to enrich the itinerary with details like location coordinates, estimated travel times, and photos for each point of interest.
+o	Firebase: Set up a Firebase project for the backend. Use Firebase Authentication for user login (e.g., Google Sign-In) and Cloud Firestore as the database to store user profiles and their generated itineraries.
+o	Mock Booking & Payment: Create a mock booking endpoint on the backend. When a user clicks "Book Now," this endpoint should simulate a successful booking and update the itinerary status in Firestore. Do not implement real payment processing. The goal is to demonstrate the functionality, not a live e-commerce solution.
+•	Logic Flow:
+1.	User signs in via Firebase Authentication.
+2.	User inputs trip details into the front-end form.
+3.	The front-end sends a request to the backend with the user's preferences.
+4.	The backend crafts a prompt for the Gemini API to generate a preliminary itinerary.
+5.	The backend then uses the Google Maps API to get detailed information for each place in the itinerary.
+6.	The final, enriched itinerary is sent back to the front-end and displayed.
+7.	The user can make adjustments, which triggers a new request to the backend and Gemini.
+8.	Upon clicking "Book Now," a request is sent to the mock booking endpoint, and the booking is recorded in Firestore.
+Implementation Steps (for Replit Agent):
+1.	Project Initialization: Create a new Node.js Repl.
+2.	Install Dependencies: Install express, dotenv, firebase-admin, and any necessary libraries for Google API integration.
+3.	Firebase Setup:
+o	Create a Firebase project.
+o	Set up a new service account and generate a JSON private key. Store this key securely in Replit's secrets as FIREBASE_SERVICE_ACCOUNT.
+o	Initialize Firebase Admin SDK in the backend.
+o	Configure Firestore with collections for users and itineraries.
+4.	Google API Keys:
+o	Enable the Google Gemini and Google Maps APIs in your Google Cloud project.
+o	Store your API keys in Replit's secrets (e.g., GEMINI_API_KEY, Maps_API_KEY).
+5.	Build the Backend:
+o	Create server.js (or index.js).
+o	Set up Express routes for handling user requests: /api/itinerary (GET/POST) and /api/book (POST).
+o	Write the logic to call the Google APIs using the stored keys.
+6.	Build the Frontend:
+o	Create index.html, style.css, and script.js.
+o	Implement the user form and itinerary display.
+o	Use Firebase's client-side SDK for user authentication.
+o	Add JavaScript functions to handle form submissions and API calls to your backend routes.
+7.	Finalize and Document:
+o	Ensure the code is clean and commented.
+o	Create a README.md that explains the project's purpose, functionality, and how to run it.
+o	Include a link to a video demonstration.
+Start Building Now. 🚀
